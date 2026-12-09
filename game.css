@@ -1,0 +1,24 @@
+/* Solitario del Jardín: cartas con palos del jardín */
+.board svg { width: 100%; height: 100%; display: block; touch-action: manipulation; overflow: visible; --s0: #E64980; --s1: #2F9E44; --s2: #1C7ED6; --s3: #F08C00; --back: #2B8A3E }
+.card { cursor: pointer }
+.face { fill: #FFFDF7; stroke: rgba(59, 31, 63, .3); stroke-width: .05 }
+.wst { fill: var(--gold); stroke: color-mix(in srgb, var(--gold) 60%, #6b3a00); stroke-width: .12 }
+.rk { font: 800 .72px 'Baloo 2', sans-serif; text-anchor: middle; dominant-baseline: middle }
+.su { stroke-width: 0 }
+.back { fill: var(--back); stroke: color-mix(in srgb, var(--back) 60%, #000); stroke-width: .05 }
+.backin { fill: none; stroke: rgba(255,255,255,.55); stroke-width: .05; stroke-dasharray: .12 .1 }
+.backfl { fill: rgba(255,255,255,.5) }
+.backfl circle:last-child { fill: rgba(255,255,255,.8) }
+.card.cov { opacity: .62 }
+.card.new { animation: solPop .32s ease-out; transform-box: fill-box; transform-origin: center }
+@keyframes solPop { from { opacity: .4 } to { opacity: 1 } }
+.lk path { stroke: #495057; stroke-width: .08 }
+.lk rect { stroke: #fff; stroke-width: .04 }
+.vine { pointer-events: none }
+.vine path { fill: none; stroke: #2F9E44; stroke-width: .12; stroke-linecap: round }
+.vine .leaf { fill: #69DB7C; stroke: #2B8A3E; stroke-width: .03 }
+.pile .cnt { font: 800 .8px 'Baloo 2', sans-serif; text-anchor: middle; fill: #fff }
+.pile .slot { fill: none; stroke: var(--muted); stroke-width: .06; stroke-dasharray: .2 .15 }
+.top, .under, .flying { pointer-events: none }
+.under { opacity: .85 }
+@media (prefers-reduced-motion: reduce) { .card.new { animation: none } }
