@@ -1,4 +1,4 @@
-// Historia del Solitario del Jardín: 10 mundos y un final sin fin. Una sola lista para que nada se desalinee.
+// Historia de la Baraja de las Estaciones: 10 mundos y un final sin fin. Una sola lista para que nada se desalinee.
 // news = la regla nueva del mundo (existe en engine.js: MECH_AT), tip = cómo se juega esa regla.
 const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const FLOR = c => `${range(5, i => `<circle cx="${(Math.cos(i * 1.257) * 6).toFixed(1)}" cy="${(Math.sin(i * 1.257) * 6).toFixed(1)}" r="5" fill="${c}"/>`)}<circle r="3.6" fill="#FFE066"/>`;
@@ -15,7 +15,7 @@ const LOCK = c => `<path d="M-6 -2 v-5 a6 6 0 0 1 12 0 v5" fill="none" stroke="#
 
 const WORLD_DATA = [
   { name: 'El Huerto de Pipa', c: '#51CF66', theme: ['#69DB7C', '#FFD43B', '#E64980'], news: 'lo básico',
-    intro: 'Anoche, un remolino de viento revolvió el jardín y desparramó la Baraja de las Estaciones por todas partes. Pipa, la mariquita jardinera, te pide ayuda para recogerla. Toca una carta destapada que sea una más o una menos que la carta de abajo (el As enlaza con el Rey). Si no puedes, roba del mazo. ¡Limpia el tablero!',
+    intro: 'Anoche, un remolino de viento revolvió el jardín y desparramó la Baraja de las Estaciones por todas partes. Pipa, la mariquita jardinera, te pide ayuda para recogerla. Toca una carta libre que sea una más o una menos que la del montón de abajo (el As va con el 2 y con el Rey). Si ninguna sirve, toca el mazo para sacar otra. ¡Limpia el tablero!',
     mid: 'Las lechugas asoman otra vez entre las cartas. Pipa cuenta en voz alta: «¡Seis, siete, ocho! Cuantas más seguidas, más estrellas».',
     outro: 'El huerto está limpio. En la valla, una carta con dibujo de arcoíris señala hacia el prado de las abejas…',
     scene: () => hills('var(--t1)', 'color-mix(in srgb, var(--t1) 70%, #1b4d1b)') + range(6, i => `<g transform="translate(${40 + i * 64} ${126 + (i % 2) * 6})"><ellipse rx="16" ry="9" fill="#2F9E44"/><ellipse rx="10" ry="6" cy="-3" fill="#8CE99A"/></g>`) + `<path d="M0 104 H400" stroke="#C49A6C" stroke-width="3"/>` + range(11, i => `<rect x="${i * 38 + 6}" y="92" width="6" height="22" rx="2" fill="#C49A6C"/>`),
@@ -38,7 +38,7 @@ const WORLD_DATA = [
     decos: [SETA('#FF6B6B'), CARD('#6B4430', `<path d="M-10 -14 h20 v28 h-20z" fill="#2F9E44" opacity=".5"/>`), HOJA('#2F9E44'), `<circle r="8" fill="#B08968"/><path d="M-6 -4 l-4 -6 M0 -7 v-7 M6 -4 l4 -6" stroke="#5C3A1E" stroke-width="2"/>`],
     landmark: ['La seta gigante', `<g transform="scale(1.4)">${SETA('#E03131')}</g>`] },
   { name: 'La Verja del Rosal', c: '#E64980', theme: ['#F783AC', '#51CF66', '#FFFFFF'], news: 'cartas con candado',
-    intro: 'El rosal guarda sus cartas con candados. Una carta con candado se abre cuando juegas del tablero otra carta de su mismo palo (el candado tiene su color).',
+    intro: 'El rosal guarda sus cartas con candados. Una carta con candado se abre cuando juegas del tablero otra carta de su mismo palo (el candado lleva el color del palo).',
     mid: 'La rosa más vieja suspira: «Los candados los puse yo, para que el remolino no se llevara más cartas».',
     outro: 'Tras la verja hay un estanque redondo donde las cartas flotan formando figuras nuevas.',
     tip: 'El candado se abre al jugar del tablero una carta de su mismo palo.',
@@ -70,8 +70,9 @@ const WORLD_DATA = [
     decos: [`<rect x="-8" y="4" width="16" height="10" fill="#E8590C"/><path d="M0 4 V-14" stroke="#2F9E44" stroke-width="5" stroke-linecap="round"/>`, SOL('#FF922B'), GOTA('#63E6BE'), CARD('#20C997', SOL('#FF922B'))],
     landmark: ['El invernadero', `<path d="M-18 16 V-2 L0 -16 L18 -2 V16z" fill="#fff" stroke="#20C997" stroke-width="2"/><path d="M0 -16 V16 M-18 4 H18" stroke="#20C997" stroke-width="2"/>`] },
   { name: 'El Laberinto de Setos', c: '#2B8A3E', theme: ['#40C057', '#FFD43B', '#E64980'], news: 'todo junto',
-    intro: 'En el laberinto se juntan todas las reglas: comodines, niebla, candados, figuras nuevas, enredaderas y mazo corto. ¡Tú ya las conoces todas!',
+    intro: 'En el laberinto se juntan todas las reglas: comodines, niebla, candados, figuras nuevas, enredaderas y mazo corto. Y hay más candados y enredaderas que nunca. ¡Tú ya las conoces todas!',
     mid: 'El remolino sopla bajito para abrir camino entre los setos. Ahora juega de tu parte.',
+    tip: 'Hay más candados y enredaderas: piensa qué abrir primero.',
     outro: 'Al otro lado del laberinto esperan las terrazas del jardín colgante, llenas de cartas.',
     scene: () => `<rect x="0" y="40" width="400" height="120" fill="color-mix(in srgb, var(--t1) 60%, #0b2a14)"/>` + range(6, i => `<rect x="${i * 70 - 10}" y="${50 + (i % 2) * 20}" width="${50 + (i % 3) * 10}" height="80" rx="8" fill="var(--t1)"/>`) + `<path d="M0 140 H400 V160 H0z" fill="#C49A6C"/>`,
     decos: [`<rect x="-14" y="-10" width="28" height="20" rx="6" fill="var(--t1)"/>`, LOCK('#FFD43B'), VINE, CARD('#2B8A3E', HOJA('#40C057'))],
@@ -79,6 +80,7 @@ const WORLD_DATA = [
   { name: 'El Jardín Colgante', c: '#7950F2', theme: ['#9775FA', '#69DB7C', '#FFFFFF'], news: 'tableros grandes',
     intro: 'Las terrazas del jardín colgante están cubiertas de cartas: aquí los tableros son los más grandes.',
     mid: 'Desde lo alto se ve todo el jardín ya recogido. Pipa se emociona: «¡Solo quedan las últimas terrazas!».',
+    tip: 'Tableros más grandes: sin prisa, aquí no hay reloj.',
     outro: 'Con la baraja casi completa, todos bajan a la explanada: empieza la fiesta de la cosecha.',
     scene: () => range(3, i => `<rect x="${40 + i * 40}" y="${50 + i * 30}" width="${320 - i * 80}" height="14" rx="4" fill="var(--t3)" opacity=".8"/>${range(6 - i * 2, j => `<g transform="translate(${60 + i * 40 + j * 50} ${48 + i * 30}) scale(.45)">${FLOR(['#9775FA', '#F783AC', '#FFD43B'][j % 3])}</g>`)}`) + hills('var(--t2)', 'color-mix(in srgb, var(--t2) 60%, #1b4d1b)'),
     decos: [FLOR('#9775FA'), CARD('#7950F2', FLOR('#9775FA')), HOJA('#69DB7C'), `<path d="M-14 14 V0 H14 V14" fill="none" stroke="#fff" stroke-width="3"/><g transform="translate(0 -4) scale(.5)">${FLOR('#F783AC')}</g>`],

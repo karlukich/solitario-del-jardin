@@ -29,5 +29,5 @@ H.play(100); { const s = st(); let i = -1;
 // reto diario y medallas
 win(10, true); chk(JSON.parse(H.store['solitario.p.Ana.days']).length === 1, 'racha diaria');
 chk(JSON.parse(H.store['solitario.p.Ana.medals']).includes('first'), 'medallas');
-chk(!Object.keys(H.store).some(k => !k.startsWith('solitario.')), 'no toca otros juegos');
+chk(!Object.keys(H.store).some(k => !(k.startsWith('solitario.') || k === 'juegos.current')), 'no toca otros juegos');
 console.log(`fallos: ${fails}`); process.exit(fails ? 1 : 0);

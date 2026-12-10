@@ -1,4 +1,4 @@
-// Solitario del Jardín: tablero, toques y animaciones. Las reglas están en engine.js; el armazón (shell.js) pone el resto.
+// Baraja de las Estaciones: tablero, toques y animaciones. Las reglas están en engine.js; el armazón (shell.js) pone el resto.
 const GAME = (() => {
 const NS = 'http://www.w3.org/2000/svg', CW = 1.84, CH = 2.5, ROW = 1.3; // tamaño de carta y paso entre filas (unidades del SVG)
 const RANKS = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'], SUIT_NAMES = ['flor', 'hoja', 'gota', 'sol'];
@@ -67,9 +67,10 @@ const freeSet = () => st.cards.map((_, i) => i).filter(i => !st.gone[i] && free(
 function after(freeBefore) {
   const fresh = freeSet().filter(i => !freeBefore.includes(i)); render({ fresh }); hud();
   if (won(st)) { const stars = 1 + (st.best >= st.goal ? 1 : 0) + (usedUndo ? 0 : 1);
-    return S.end(true, { stars, sub: `Racha máxima: ${st.best} cartas seguidas${st.stock.length ? ` · sobraron ${st.stock.length} en el mazo` : ''}.` }) }
-  if (stuck(st)) { if (undos && hist.length) S.tip('Se acabó el mazo y no quedan jugadas: deshaz alguna o reinicia.');
-    else S.end(false, { why: 'stuck', title: '¡Sin cartas!', sub: 'Se acabó el mazo sin jugadas posibles. Respira y vuelve a intentarlo.' }) }
+    const more = [st.best < st.goal ? `juega ${st.goal} seguidas sin robar` : '', usedUndo ? 'gana sin deshacer' : ''].filter(Boolean).join(' y ');
+    return S.end(true, { stars, sub: `Racha máxima: ${st.best} cartas seguidas.${more ? ` Para otra estrella, ${more}.` : ''}` }) }
+  if (stuck(st)) { if (undos && hist.length) S.tip('Se acabó el mazo y no quedan jugadas: deshaz alguna jugada o pulsa Reiniciar.');
+    else S.end(false, { why: 'stuck', title: '¡Sin cartas!', sub: 'Se acabó el mazo sin jugadas. Consejo: antes de robar, juega todas las cartas que puedas.' }) }
 }
 function tap(i) {
   if (S.done || busy) return;
@@ -79,10 +80,12 @@ function tap(i) {
     return fly(stockAt, face(topCard(st)), true, () => after(fb));
   }
   const c = st.cards[i], w = why(st, i);
-  if (w === 'covered' || w === 'gone') return S.sfx('soft');
+  if (w === 'gone') return;
+  if (w === 'covered') { S.sfx('soft'); return S.tip('Esa carta está tapada: primero juega las que tiene encima.') }
   if (w) { S.sfx('bump'); S.buzz([20, 30, 20]); S.shake();
     if (w === 'lock') S.tip(`Candado: se abre al jugar del tablero una carta de ${SUIT_NAMES[c.s]}.`);
     if (w === 'vine') S.tip('Enredadera: su compañera también tiene que estar destapada.');
+    if (w === 'fit') S.tip(`No va: tiene que ser una más o una menos que la del montón (${RANKS[topCard(st).r]}).`);
     return }
   hist.push(clone(st)); const fb = freeSet(), opened = st.open.slice();
   play(st, i); S.stat('cards'); S.statMax('racha', st.streak); S.sfx('pop'); S.buzz(8);
@@ -100,7 +103,7 @@ function undo() {
 
 return {
   key: 'solitario', title: 'Baraja de las Estaciones', logo: 'Baraja de las<br>Estaciones', tagline: 'Recoge la baraja que el viento esparció',
-  worldLen: WORLD_LEN, dailyLevel: 140, firstTip: 'Toca una carta destapada una más o una menos que la de abajo. Si no puedes, roba del mazo.',
+  worldLen: WORLD_LEN, dailyLevel: 140, firstTip: 'Toca una carta libre que sea una más o una menos que la del montón de abajo. Si no hay, toca el mazo.',
   modeInfo: { facil: '5 deshacer · mazo holgado', medio: '3 deshacer', dificil: '1 deshacer · mazo justo' },
   actionLabel: 'Deshacer', actionIcon: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
   stats: [{ key: 'cards', label: 'cartas recogidas' }, { key: 'racha', label: 'racha más larga' }],
@@ -121,7 +124,9 @@ return {
   ],
   introSprite: (c, i) => `<svg viewBox="-1.2 -1.5 2.4 3"><rect x="-1" y="-1.35" width="2" height="2.7" rx=".22" fill="#FFFDF7" stroke="${c}" stroke-width=".08"/><g transform="translate(0 .1) scale(.62)" fill="${c}" stroke="${c}" stroke-width="0">${SUIT[i % 4]}</g></svg>`,
   build(ctx) {
-    st = makeLevel(ctx.level, ctx.mode, ctx.seed); hist = []; usedUndo = false; busy = false;
+    // el diario turna 9 niveles parecidos (uno por día) para que el tablero cambie de forma
+    const s = ctx.seed, day = ctx.daily ? Math.floor(Date.UTC(s / 1e4 | 0, (s / 100 | 0) % 100 - 1, s % 100) / 864e5) % 9 : 0;
+    st = makeLevel(ctx.level + day, ctx.mode, ctx.seed); hist = []; usedUndo = false; busy = false;
     undos = ctx.daily ? 3 : st.spec.undos;
     ctx.el.innerHTML = '<svg id="cards" role="img" aria-label="Cartas del jardín"></svg>'; svgEl = ctx.el.firstChild;
     svgEl.addEventListener('pointerup', e => { const g = e.target.closest('.card'); if (g) tap(+g.dataset.i) });

@@ -27,6 +27,9 @@ chk(E.levelSpec(181).slack < E.levelSpec(178).slack, 'mundo 7: mazo corto');
 chk(E.levelSpec(211).locks > E.levelSpec(208).locks, 'mundo 8: todo junto');
 chk(E.levelSpec(241).tier > E.levelSpec(238).tier, 'mundo 9: tableros grandes');
 chk(E.levelSpec(100, 'dificil').slack < E.levelSpec(100, 'facil').slack && E.levelSpec(100, 'dificil').undos < E.levelSpec(100, 'facil').undos, 'modos distintos');
+// variedad: dos niveles seguidos nunca repiten la forma del tablero
+{ const lay = l => E.makeLevel(l, 'medio', l * 7919).cards.map(c => c.row + ':' + c.x).join();
+  let prev = lay(1); for (let l = 2; l <= 300; l++) { const cur = lay(l); chk(cur !== prev, `tablero repetido en ${l - 1} y ${l}`); prev = cur } }
 // reglas sueltas sobre tableros a mano
 const mk = (cards, top, stock = []) => ({ cards: cards.map(c => ({ row: 0, x: 0, cov: [], lock: false, vine: -1, wild: false, ...c })), gone: cards.map(() => false), stock, waste: [top], open: [false, false, false, false], streak: 0, best: 0 });
 chk(E.fits(1, 13) && E.fits(13, 1) && E.fits(5, 4) && !E.fits(5, 7) && E.fits(0, 9) && E.fits(9, 0), 'encaje y As-Rey');

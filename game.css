@@ -1,4 +1,4 @@
-/* Solitario del Jardín: cartas con palos del jardín */
+/* Baraja de las Estaciones: cartas con palos del jardín */
 .board svg { width: 100%; height: 100%; display: block; touch-action: manipulation; overflow: visible; --s0: #E64980; --s1: #2F9E44; --s2: #1C7ED6; --s3: #F08C00; --back: #2B8A3E }
 .card { cursor: pointer }
 .face { fill: #FFFDF7; stroke: rgba(59, 31, 63, .3); stroke-width: .05 }
