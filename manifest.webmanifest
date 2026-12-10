@@ -1,6 +1,6 @@
 {
-  "name": "Solitario del Jardín",
-  "short_name": "Solitario",
+  "name": "Baraja de las Estaciones",
+  "short_name": "Baraja",
   "description": "Limpia el jardín de cartas jugando una más o una menos.",
   "lang": "es",
   "start_url": "./",

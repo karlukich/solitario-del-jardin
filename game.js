@@ -99,7 +99,7 @@ function undo() {
 }
 
 return {
-  key: 'solitario', title: 'Solitario del Jardín', logo: 'Solitario<br>del Jardín', tagline: 'Recoge la baraja que el viento esparció',
+  key: 'solitario', title: 'Baraja de las Estaciones', logo: 'Baraja de las<br>Estaciones', tagline: 'Recoge la baraja que el viento esparció',
   worldLen: WORLD_LEN, dailyLevel: 140, firstTip: 'Toca una carta destapada una más o una menos que la de abajo. Si no puedes, roba del mazo.',
   modeInfo: { facil: '5 deshacer · mazo holgado', medio: '3 deshacer', dificil: '1 deshacer · mazo justo' },
   actionLabel: 'Deshacer', actionIcon: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
